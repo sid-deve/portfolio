@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Bot, Mail, Send, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/profile";
@@ -92,7 +93,7 @@ export function PortfolioAssistant() {
             <div className="mt-3 flex flex-wrap gap-x-3 gap-y-2 text-xs font-semibold underline underline-offset-2">
               <a href={`mailto:${CONTACT_EMAIL}?subject=Portfolio%20inquiry&body=${draft}`} className="inline-flex items-center gap-1"><Mail size={13} aria-hidden /> Email inquiry</a>
               <a href={`${WHATSAPP_URL}?text=${draft}`}>WhatsApp</a>
-              <a href="/#projects">Selected work</a>
+              <Link href="/#projects">Selected work</Link>
               <a href="/resume">Résumé</a>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight, Download } from "lucide-react";
 import { PROFILE_LINKS } from "@/lib/profile";
 
@@ -6,12 +7,12 @@ export function Footer() {
     <footer className="border-t border-[#d9ded0] bg-[#edf0e7]">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 pb-24 pt-10 sm:px-8 md:grid-cols-[1fr_auto]">
         <div>
-          <a href="/#home" className="text-xl font-semibold tracking-tight">Siddhartha Kumar</a>
+          <Link href="/#home" className="text-xl font-semibold tracking-tight">Siddhartha Kumar</Link>
           <p className="mt-1 text-sm text-[#485547]">Full-stack developer · Lucknow, India</p>
           <nav aria-label="Footer navigation" className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">
-            <a href="/#projects" className="hover:underline">Work</a>
-            <a href="/#services" className="hover:underline">Services</a>
-            <a href="/#contact" className="hover:underline">Contact</a>
+            <Link href="/#projects" className="hover:underline">Work</Link>
+            <Link href="/#services" className="hover:underline">Services</Link>
+            <Link href="/#contact" className="hover:underline">Contact</Link>
             <a href="/resume" className="inline-flex items-center gap-1.5 hover:underline">
               <Download size={15} aria-hidden /> Download résumé
             </a>
