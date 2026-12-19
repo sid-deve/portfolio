@@ -129,14 +129,15 @@ export default function Home() {
           <div className={`${shell} grid items-start gap-10 py-16 sm:py-24 md:grid-cols-2`}>
             <div>
               <p className={label}>About</p>
-              <h2 id="about-title" className={`mt-2 ${heading}`}>Engineering experience</h2>
-              <p className="mt-5 max-w-lg leading-relaxed text-[var(--portfolio-muted)]">At Jamtech Technologies in Lucknow, I build full-stack features, develop WordPress plugins, integrate payments and REST APIs, and automate workflows with Zapier. My work also includes AI integration for websites and business workflows.</p>
+              <h2 id="about-title" className={`mt-2 ${heading}`}>Experience</h2>
+              <p className="mt-5 max-w-lg leading-relaxed text-[var(--portfolio-muted)]">At Jamtech Technologies in Lucknow, I’ve designed and developed websites, e-commerce stores, and web applications for international clients. My work spans WordPress and WooCommerce, React and Next.js frontends, Laravel backends, and technical SEO.</p>
+              <p className="mt-3 max-w-lg leading-relaxed text-[var(--portfolio-muted)]">I’ve also built custom WordPress plugins, integrated payment gateways and REST APIs, and worked on AI integrations and workflow automation with Zapier.</p>
               <ul className="mt-6 space-y-3 border-y border-[var(--portfolio-divider)] py-4 text-sm">
-                <li><strong>Software Engineer</strong> · Jan 2026–present</li>
-                <li><strong>Trainee Software Engineer</strong> · Jul–Dec 2025</li>
+                <li><strong>Software Engineer</strong> (Jan 2026–present)</li>
+                <li><strong>Trainee Software Engineer</strong> (Jul–Dec 2025)</li>
               </ul>
-              <p className="mt-4 text-sm text-[var(--portfolio-muted)]">React · Next.js · Angular · TypeScript · Node.js · Laravel · Firebase · WordPress</p>
-              <p className="mt-3 text-sm text-[var(--portfolio-muted)]">B.Tech in Computer Science and Engineering · 2025</p>
+              <p className="mt-4 text-sm text-[var(--portfolio-muted)]">React, Next.js, Angular, TypeScript, Node.js, Laravel, WordPress, WooCommerce, Firebase, and technical SEO</p>
+              <p className="mt-3 text-sm text-[var(--portfolio-muted)]">B.Tech in Computer Science and Engineering (2025)</p>
               <a href="/resume" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4">Download résumé <ArrowUpRight size={16} aria-hidden /></a>
             </div>
             <div>
