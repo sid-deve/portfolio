@@ -20,19 +20,20 @@ export function useTheme() {
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("dark");
+  const [ready, setReady] = useState(false);
 
-  // On mount, read saved preference or system preference
+  // Default to dark until the visitor chooses a theme.
   useEffect(() => {
     const saved = localStorage.getItem("theme") as Theme | null;
     if (saved === "light" || saved === "dark") {
       setTheme(saved);
-    } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
-      setTheme("light");
     }
+    setReady(true);
   }, []);
 
   // Apply class to <html> whenever theme changes
   useEffect(() => {
+    if (!ready) return;
     const root = document.documentElement;
     if (theme === "light") {
       root.classList.add("light");
@@ -42,7 +43,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       root.classList.add("dark");
     }
     localStorage.setItem("theme", theme);
-  }, [theme]);
+  }, [theme, ready]);
 
   const toggle = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
 

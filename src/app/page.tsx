@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import Image from "next/image";
 import Link from "next/link";
 import { PortfolioAssistant } from "@/components/PortfolioAssistant";
@@ -22,60 +23,63 @@ const faq = [
 ];
 
 const shell = "mx-auto w-full max-w-6xl px-5 sm:px-8";
-const label = "text-xs font-semibold uppercase tracking-[.19em] text-[#486039]";
+const label = "text-xs font-semibold uppercase tracking-[.19em] text-[var(--portfolio-label)]";
 const heading = "text-4xl font-semibold leading-tight tracking-[-.055em] sm:text-5xl";
 
 export default function Home() {
   return (
-    <div className="portfolio-site bg-[#f7f7f0] text-[#192219]">
-      <header className="border-b border-[#d9ded0]">
+    <div className="portfolio-site bg-[var(--portfolio-base)] text-[var(--portfolio-ink)]">
+      <header className="border-b border-[var(--portfolio-line)]">
         <nav aria-label="Main navigation" className={`${shell} flex flex-wrap items-center justify-between gap-x-5 gap-y-3 py-4 sm:py-5`}>
           <a href="#home" className="flex items-center gap-3 font-semibold tracking-tight">
-            <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-lg bg-[#233321] text-xs text-white">SK</span>
-            Siddhartha Kumar
+            <Image src="/favicon.svg" alt="" width={36} height={36} className="shrink-0" />
+            Sid
           </a>
           <div className="order-last flex w-full flex-wrap gap-5 text-sm font-medium sm:order-none sm:w-auto sm:gap-7">
             <a href="#projects" className="hover:underline">Work</a>
             <a href="#services" className="hover:underline">Services</a>
             <a href="#about" className="hover:underline">About</a>
           </div>
-          <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-[#63775d] px-3 py-2 text-sm font-semibold hover:bg-[#e7eddf] sm:px-4">
+          <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-[var(--portfolio-strong-outline)] px-3 py-2 text-sm font-semibold hover:bg-[var(--portfolio-soft)] sm:px-4">
             Contact <ArrowUpRight size={15} aria-hidden />
           </a>
+          </div>
         </nav>
       </header>
 
       <main id="home">
         <section aria-labelledby="hero-title" className={`${shell} grid items-center gap-10 py-14 sm:py-20 md:grid-cols-[1.2fr_.8fr] md:gap-14 lg:py-24`}>
           <div>
-            <p className={label}>Siddhartha Kumar · Full-stack engineer</p>
+            <p className={label}>Siddhartha Kumar Yadav · Software Engineer</p>
             <h1 id="hero-title" className="mt-5 max-w-[13ch] text-[clamp(3.1rem,7.1vw,6.35rem)] font-semibold leading-[.94] tracking-[-.078em]">
-              Full-stack development <span className="text-[#47643d]">& AI integration.</span>
+              Software engineering <span className="text-[var(--portfolio-accent)]">& AI integration.</span>
             </h1>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-[#485547] sm:text-lg">
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-[var(--portfolio-muted)] sm:text-lg">
               I build web applications, commerce platforms, and AI features that connect to existing tools. I work with engineering teams and directly with clients.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-[#243822] px-5 py-3 text-sm font-semibold text-white hover:bg-[#395134]">
                 Discuss an opportunity <ArrowUpRight size={17} aria-hidden />
               </a>
-              <a href="#projects" className="inline-flex items-center gap-2 rounded-full border border-[#a4b19e] px-5 py-3 text-sm font-semibold hover:bg-[#e7eddf]">
+              <a href="#projects" className="inline-flex items-center gap-2 rounded-full border border-[var(--portfolio-outline)] px-5 py-3 text-sm font-semibold hover:bg-[var(--portfolio-soft)]">
                 See selected work <ArrowDown size={16} aria-hidden />
               </a>
               <a href="/resume" className="inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold underline underline-offset-4">Résumé <Download size={16} aria-hidden /></a>
             </div>
           </div>
-          <figure className="relative overflow-hidden rounded-[2rem] bg-[#dde5d4]">
+          <figure className="relative overflow-hidden rounded-[2rem] bg-[var(--portfolio-photo)]">
             <div className="relative aspect-[4/4.5] max-h-[33rem]">
-              <Image src="/photo-hero.jpeg" alt="Siddhartha Kumar" fill priority sizes="(max-width: 767px) 100vw, 40vw" className="object-cover object-[center_38%]" />
+              <Image src="/photo-hero.jpeg" alt="Siddhartha Kumar Yadav" fill priority sizes="(max-width: 767px) 100vw, 40vw" className="object-cover object-[center_38%]" />
             </div>
-            <figcaption className="absolute inset-x-3 bottom-3 flex items-center gap-2 rounded-2xl bg-[#f7f7f0] px-4 py-3 text-sm font-medium sm:inset-x-4 sm:bottom-4">
+            <figcaption className="absolute inset-x-3 bottom-3 flex items-center gap-2 rounded-2xl bg-[var(--portfolio-base)] px-4 py-3 text-sm font-medium sm:inset-x-4 sm:bottom-4">
               <MapPin size={16} aria-hidden /> Lucknow, India
             </figcaption>
           </figure>
         </section>
 
-        <section id="projects" aria-labelledby="projects-title" className="border-y border-[#d9ded0] bg-[#edf0e7]">
+        <section id="projects" aria-labelledby="projects-title" className="border-y border-[var(--portfolio-line)] bg-[var(--portfolio-section)]">
           <div className={`${shell} py-16 sm:py-24`}>
             <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
               <div>
@@ -88,14 +92,14 @@ export default function Home() {
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               {projects.map((project) => (
-                <article key={project.slug} className="flex flex-col overflow-hidden rounded-[1.6rem] border border-[#d9ded0] bg-[#f9faf4]">
+                <article key={project.slug} className="flex flex-col overflow-hidden rounded-[1.6rem] border border-[var(--portfolio-line)] bg-[var(--portfolio-card)]">
                   <div className={`flex min-h-24 items-end px-6 py-5 sm:px-8 ${project.accent}`}>
                     <p className="text-xs font-semibold uppercase tracking-[.15em]">{project.category}</p>
                   </div>
                   <div className="flex flex-1 flex-col p-6 sm:p-8">
                     <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl"><Link href={projectPath(project.slug)} className="hover:underline">{project.title}</Link></h3>
-                    <p className="mb-5 mt-3 max-w-md leading-relaxed text-[#485547]">{project.description}</p>
-                    <p className="mt-auto text-xs font-medium text-[#486039]">{project.stack.join(" / ")}</p>
+                    <p className="mb-5 mt-3 max-w-md leading-relaxed text-[var(--portfolio-muted)]">{project.description}</p>
+                    <p className="mt-auto text-xs font-medium text-[var(--portfolio-label)]">{project.stack.join(" / ")}</p>
                     <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
                       <Link href={projectPath(project.slug)} aria-label={`Read case study for ${project.title}`} className="inline-flex items-center gap-2 underline underline-offset-4">Read case study <ArrowUpRight size={16} aria-hidden /></Link>
                       {project.href && <a href={project.href} aria-label={`Visit live site for ${project.title}`} className="hover:underline">Live site</a>}
@@ -112,38 +116,38 @@ export default function Home() {
           <h2 id="services-title" className={`mt-2 ${heading}`}>What I can build for you</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {services.map(({ title, icon: Icon, description }) => (
-              <article key={title} className="rounded-[1.6rem] border border-[#d9ded0] p-6 sm:p-8">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#e1eacb] text-[#2f472a]"><Icon size={21} aria-hidden /></span>
+              <article key={title} className="rounded-[1.6rem] border border-[var(--portfolio-line)] p-6 sm:p-8">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[var(--portfolio-icon-bg)] text-[var(--portfolio-icon)]"><Icon size={21} aria-hidden /></span>
                 <h3 className="mt-5 text-2xl font-semibold tracking-tight">{title}</h3>
-                <p className="mt-3 leading-relaxed text-[#485547]">{description}</p>
+                <p className="mt-3 leading-relaxed text-[var(--portfolio-muted)]">{description}</p>
               </article>
             ))}
           </div>
         </section>
 
-        <section id="about" aria-labelledby="about-title" className="border-y border-[#d9ded0] bg-[#edf0e7]">
+        <section id="about" aria-labelledby="about-title" className="border-y border-[var(--portfolio-line)] bg-[var(--portfolio-section)]">
           <div className={`${shell} grid items-start gap-10 py-16 sm:py-24 md:grid-cols-2`}>
             <div>
               <p className={label}>About</p>
               <h2 id="about-title" className={`mt-2 ${heading}`}>Engineering experience</h2>
-              <p className="mt-5 max-w-lg leading-relaxed text-[#485547]">At Jamtech Technologies in Lucknow, I build full-stack features, develop WordPress plugins, integrate payments and REST APIs, and automate workflows with Zapier. My work also includes AI integration for websites and business workflows.</p>
-              <ul className="mt-6 space-y-3 border-y border-[#cbd5c2] py-4 text-sm">
+              <p className="mt-5 max-w-lg leading-relaxed text-[var(--portfolio-muted)]">At Jamtech Technologies in Lucknow, I build full-stack features, develop WordPress plugins, integrate payments and REST APIs, and automate workflows with Zapier. My work also includes AI integration for websites and business workflows.</p>
+              <ul className="mt-6 space-y-3 border-y border-[var(--portfolio-divider)] py-4 text-sm">
                 <li><strong>Software Engineer</strong> · Jan 2026–present</li>
                 <li><strong>Trainee Software Engineer</strong> · Jul–Dec 2025</li>
               </ul>
-              <p className="mt-4 text-sm text-[#485547]">React · Next.js · Angular · TypeScript · Node.js · Laravel · Firebase · WordPress</p>
-              <p className="mt-3 text-sm text-[#485547]">B.Tech in Computer Science and Engineering · 2025</p>
+              <p className="mt-4 text-sm text-[var(--portfolio-muted)]">React · Next.js · Angular · TypeScript · Node.js · Laravel · Firebase · WordPress</p>
+              <p className="mt-3 text-sm text-[var(--portfolio-muted)]">B.Tech in Computer Science and Engineering · 2025</p>
               <a href="/resume" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4">Download résumé <ArrowUpRight size={16} aria-hidden /></a>
             </div>
             <div>
               <h3 className="text-xl font-semibold tracking-tight">Project questions</h3>
-              <div className="mt-3 divide-y divide-[#cbd5c2] border-y border-[#cbd5c2]">
+              <div className="mt-3 divide-y divide-[var(--portfolio-divider)] border-y border-[var(--portfolio-divider)]">
                 {faq.map(({ question, answer }) => (
                   <details key={question} className="group py-4">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
                       {question}<span aria-hidden="true" className="text-xl leading-none group-open:rotate-45">+</span>
                     </summary>
-                    <p className="mt-3 leading-relaxed text-[#485547]">{answer}</p>
+                    <p className="mt-3 leading-relaxed text-[var(--portfolio-muted)]">{answer}</p>
                   </details>
                 ))}
               </div>

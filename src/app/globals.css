@@ -111,7 +111,53 @@ html.light ::selection {
 }
 
 .portfolio-site {
+  color-scheme: dark;
+  --portfolio-ink: #edf5eb;
+  --portfolio-muted: #b4c5b2;
+  --portfolio-label: #aac69e;
+  --portfolio-placeholder: #a8bca9;
+  --portfolio-base: #101811;
+  --portfolio-section: #162019;
+  --portfolio-card: #1c2920;
+  --portfolio-accent: #b5d7a6;
+  --portfolio-line: #344439;
+  --portfolio-divider: #3d5141;
+  --portfolio-outline: #687f6d;
+  --portfolio-field-border: #687f6d;
+  --portfolio-strong-outline: #819985;
+  --portfolio-soft: #26372a;
+  --portfolio-hover: #293d2d;
+  --portfolio-photo: #26382c;
+  --portfolio-icon-bg: #2b422e;
+  --portfolio-icon: #c4e3b9;
+  --portfolio-success: #b4e0a9;
+  --portfolio-field: #202f24;
+  --portfolio-error: #ffb5ad;
+}
+
+html.light .portfolio-site {
   color-scheme: light;
+  --portfolio-ink: #192219;
+  --portfolio-muted: #485547;
+  --portfolio-label: #486039;
+  --portfolio-placeholder: #687366;
+  --portfolio-base: #f7f7f0;
+  --portfolio-section: #edf0e7;
+  --portfolio-card: #f9faf4;
+  --portfolio-accent: #47643d;
+  --portfolio-line: #d9ded0;
+  --portfolio-divider: #cbd5c2;
+  --portfolio-outline: #a4b19e;
+  --portfolio-field-border: #acb8a4;
+  --portfolio-strong-outline: #63775d;
+  --portfolio-soft: #e7eddf;
+  --portfolio-hover: #dce6d4;
+  --portfolio-photo: #dde5d4;
+  --portfolio-icon-bg: #e1eacb;
+  --portfolio-icon: #2f472a;
+  --portfolio-success: #31542a;
+  --portfolio-field: #ffffff;
+  --portfolio-error: #991b1b;
 }
 
 .portfolio-site :focus-visible {

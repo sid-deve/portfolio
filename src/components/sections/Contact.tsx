@@ -4,7 +4,7 @@ import { ArrowUpRight, Mail, MessageCircle, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/profile";
 
-const field = "mt-2 w-full rounded-xl border border-[#acb8a4] bg-white px-4 py-3 text-base text-[#192219] placeholder:text-[#687366]";
+const field = "mt-2 w-full rounded-xl border border-[var(--portfolio-field-border)] bg-[var(--portfolio-field)] px-4 py-3 text-base text-[var(--portfolio-ink)] placeholder:text-[var(--portfolio-placeholder)]";
 
 export function Contact({ formEnabled }: { formEnabled: boolean }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -58,7 +58,7 @@ export function Contact({ formEnabled }: { formEnabled: boolean }) {
           </div>
         </div>
 
-        {formEnabled && <form aria-label="Project inquiry" className="grid min-w-0 gap-4 rounded-3xl bg-[#f7f7f0] p-5 text-[#192219] sm:p-7" onSubmit={handleSubmit}>
+        {formEnabled && <form aria-label="Project inquiry" className="grid min-w-0 gap-4 rounded-3xl bg-[var(--portfolio-base)] p-5 text-[var(--portfolio-ink)] sm:p-7" onSubmit={handleSubmit}>
           <div className="grid gap-4 lg:grid-cols-2">
             <label className="min-w-0 text-sm font-semibold">Name
               <input name="name" required autoComplete="name" maxLength={100} className={field} />
@@ -67,7 +67,7 @@ export function Contact({ formEnabled }: { formEnabled: boolean }) {
               <input name="email" type="email" required autoComplete="email" maxLength={254} className={field} />
             </label>
           </div>
-          <label className="text-sm font-semibold">Project type <span className="font-normal text-[#485547]">(optional)</span>
+          <label className="text-sm font-semibold">Project type <span className="font-normal text-[var(--portfolio-muted)]">(optional)</span>
             <select name="subject" className={field} defaultValue="">
               <option value="">Select a project type</option>
               <option>Website or landing page</option>
@@ -86,8 +86,8 @@ export function Contact({ formEnabled }: { formEnabled: boolean }) {
           <button type="submit" disabled={status === "sending"} className="inline-flex w-fit items-center gap-2 rounded-full bg-[#243822] px-5 py-3 text-sm font-semibold text-white hover:bg-[#395134] disabled:cursor-wait disabled:opacity-70">
             {status === "sending" ? "Sending…" : "Send inquiry"} <Send size={16} aria-hidden />
           </button>
-          {status === "sent" && <p role="status" className="text-sm font-medium text-[#31542a]">Thanks. Your inquiry has been received.</p>}
-          {status === "error" && <p role="alert" className="text-sm font-medium text-red-800">{error}</p>}
+          {status === "sent" && <p role="status" className="text-sm font-medium text-[var(--portfolio-success)]">Thanks. Your inquiry has been received.</p>}
+          {status === "error" && <p role="alert" className="text-sm font-medium text-[var(--portfolio-error)]">{error}</p>}
         </form>}
       </div>
     </section>
