@@ -81,3 +81,9 @@ Repository intended for **[github.com/sid-deve](https://github.com/sid-deve)** (
 ## License
 
 This project is provided as-is for personal portfolio use. Add a license file if you intend to open-source it under specific terms.
+
+## Portfolio assistant
+
+The assistant answers common portfolio questions without an API key. For model-generated answers, set `OPENAI_API_KEY` as a server environment variable in `.env.local` or in the Vercel project. Restart the local server or redeploy after changing environment variables. Optionally set `OPENAI_ASSISTANT_MODEL` to override `gpt-4.1-mini`.
+
+The assistant opens editable email and WhatsApp drafts. Inquiry delivery happens through the visitor’s chosen app.

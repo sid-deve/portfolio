@@ -1,15 +1,9 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: ["/admin/", "/api/"],
-      },
-    ],
-    sitemap: "https://siddharthakumar.dev/sitemap.xml",
-    host: "https://siddharthakumar.dev",
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/000admin", "/api/"] }],
+    sitemap: new URL("/sitemap.xml", SITE_URL).href,
   };
 }

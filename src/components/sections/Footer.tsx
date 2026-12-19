@@ -1,117 +1,37 @@
-"use client";
-
-import { ArrowUp, Download, Mail, Phone } from "lucide-react";
-import Link from "next/link";
-import { NAV_LINKS, SOCIAL_LINKS } from "@/lib/constants";
-import { SKLogo } from "@/components/ui/SKLogo";
+import { ArrowUpRight, Download } from "lucide-react";
+import { PROFILE_LINKS } from "@/lib/profile";
 
 export function Footer() {
-  const scrollTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
-    <footer className="border-t b-subtle bg-[rgb(var(--surface-elevated)/0.6)] pb-10 pt-14">
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 sm:px-6 lg:flex-row lg:items-start lg:justify-between lg:px-8">
-        {/* ── Brand + contact ── */}
-        <div className="space-y-5">
-          <Link href="#home" className="inline-block" aria-label="SK Dev — Home">
-            <SKLogo size="md" showTagline />
-          </Link>
-          <p className="max-w-xs text-sm t-muted leading-relaxed">
-            Full stack developer crafting high-converting websites &amp; SaaS-grade web apps with Next.js, React, WordPress &amp; Node.js—fast delivery, agency polish, no enterprise overhead.
-          </p>
-
-          {/* Contact details */}
-          <div className="space-y-2.5">
-            <a
-              href="mailto:yadavsid50k@gmail.com"
-              className="flex items-center gap-2.5 text-sm t-muted transition-colors hover:t-heading"
-            >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg border b-subtle bg-card">
-                <Mail className="h-3.5 w-3.5 text-violet-400" />
-              </span>
-              yadavsid50k@gmail.com
+    <footer className="border-t border-[#d9ded0] bg-[#edf0e7]">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 pb-24 pt-10 sm:px-8 md:grid-cols-[1fr_auto]">
+        <div>
+          <a href="/#home" className="text-xl font-semibold tracking-tight">Siddhartha Kumar</a>
+          <p className="mt-1 text-sm text-[#485547]">Full-stack developer · Lucknow, India</p>
+          <nav aria-label="Footer navigation" className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">
+            <a href="/#projects" className="hover:underline">Work</a>
+            <a href="/#services" className="hover:underline">Services</a>
+            <a href="/#contact" className="hover:underline">Contact</a>
+            <a href="/resume" className="inline-flex items-center gap-1.5 hover:underline">
+              <Download size={15} aria-hidden /> Download résumé
             </a>
-            <a
-              href="tel:+918808841721"
-              className="flex items-center gap-2.5 text-sm t-muted transition-colors hover:t-heading"
-            >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg border b-subtle bg-card">
-                <Phone className="h-3.5 w-3.5 text-sky-400" />
-              </span>
-              +91 88088 41721
-            </a>
-          </div>
-
-          <div className="flex flex-wrap gap-3 pt-1">
-            <Link
-              href="/resume"
-              className="inline-flex items-center gap-2 rounded-full border b-default bg-card px-4 py-2 text-xs font-semibold uppercase tracking-wide t-heading transition-colors hover:bg-white/10"
-              prefetch={false}
-            >
-              <Download className="h-4 w-4" aria-hidden />
-              Resume
-            </Link>
-            <button
-              type="button"
-              onClick={scrollTop}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-sky-400 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white shadow-lg shadow-violet-500/25"
-            >
-              Back to top
-              <ArrowUp className="h-4 w-4" aria-hidden />
-            </button>
-          </div>
+          </nav>
         </div>
-
-        {/* ── Nav columns ── */}
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-10 text-sm sm:grid-cols-3">
-          <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] t-subtle">
-              Navigate
-            </p>
-            <ul className="space-y-2 t-body">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="transition-colors hover:t-heading">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] t-subtle">
-              Social
-            </p>
-            <ul className="space-y-2 t-body">
-              {SOCIAL_LINKS.map((link) => {
-                const Icon = link.icon;
-                return (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 transition-colors hover:t-heading"
-                    >
-                      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                      {link.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          <div className="col-span-2 sm:col-span-1">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] t-subtle">
-              Colophon
-            </p>
-            <p className="text-xs leading-relaxed t-subtle">
-              Built on the same modern stack I use for client work—Next.js App Router, React, Tailwind CSS, Framer Motion & SEO-ready performance.
-            </p>
-          </div>
-        </nav>
+        <div>
+          <p className="text-sm font-semibold">Connect with me</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {PROFILE_LINKS.map(({ label, href, icon: Icon }) => (
+              <li key={label}>
+                <a href={href} aria-label={label} title={label} className="grid h-11 w-11 place-items-center rounded-full border border-[#a4b19e] hover:bg-[#dce6d4]">
+                  <Icon size={18} aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href="#home" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline">
+            Back to top <ArrowUpRight size={15} aria-hidden />
+          </a>
+        </div>
       </div>
     </footer>
   );

@@ -23,7 +23,7 @@ export async function sendContactNotification(data: {
   submittedAt: string;
 }): Promise<{ ok: boolean; error?: string }> {
   const resend = new Resend(process.env.RESEND_API_KEY);
-  const to = process.env.RESEND_NOTIFY_EMAIL ?? "yadavsid50k@gmail.com";
+  const to = process.env.RESEND_NOTIFY_EMAIL ?? "sidkyad683@gmail.com";
   const from = process.env.RESEND_FROM ?? "onboarding@resend.dev";
 
   try {

@@ -1,39 +1,7 @@
 import type { MetadataRoute } from "next";
+import { projects, projectPath } from "@/lib/projects";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://siddharthakumar.dev";
-  const now = new Date();
-
-  return [
-    {
-      url: base,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${base}/#about`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${base}/#services`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${base}/#projects`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${base}/#contact`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.6,
-    },
-  ];
+  return [{ url: SITE_URL.href }, ...projects.map(({ slug }) => ({ url: new URL(projectPath(slug), SITE_URL).href }))];
 }
